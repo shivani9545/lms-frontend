@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import PrivateRoute from "./components/PrivateRoute";
+import { PERMISSIONS, ROLES } from "./constants/permissions";
 import { AuthProvider } from "./context/AuthContext";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
@@ -40,11 +41,11 @@ export default function App() {
             }
           />
 
-          {/* Admin-only faculty management */}
+          {/* Faculty management (admin or faculty with manage_faculty) */}
           <Route
             path="/admin/faculty"
             element={
-              <PrivateRoute roles={["admin"]}>
+              <PrivateRoute permissions={[PERMISSIONS.MANAGE_FACULTY]}>
                 <FacultyList />
               </PrivateRoute>
             }
@@ -52,7 +53,7 @@ export default function App() {
           <Route
             path="/admin/faculty/new"
             element={
-              <PrivateRoute roles={["admin"]}>
+              <PrivateRoute permissions={[PERMISSIONS.MANAGE_FACULTY]}>
                 <FacultyForm />
               </PrivateRoute>
             }
@@ -60,17 +61,22 @@ export default function App() {
           <Route
             path="/admin/faculty/:id/edit"
             element={
-              <PrivateRoute roles={["admin"]}>
+              <PrivateRoute permissions={[PERMISSIONS.MANAGE_FACULTY]}>
                 <FacultyForm />
               </PrivateRoute>
             }
           />
 
-          {/* Student management (admin and faculty) */}
+          {/* Student management (admin or faculty with view_students / manage_students) */}
           <Route
             path="/admin/students"
             element={
-              <PrivateRoute roles={["admin"]}>
+              <PrivateRoute
+                permissions={[
+                  PERMISSIONS.VIEW_STUDENTS,
+                  PERMISSIONS.MANAGE_STUDENTS,
+                ]}
+              >
                 <StudentList />
               </PrivateRoute>
             }
@@ -78,7 +84,7 @@ export default function App() {
           <Route
             path="/admin/students/new"
             element={
-              <PrivateRoute roles={["admin"]}>
+              <PrivateRoute permissions={[PERMISSIONS.MANAGE_STUDENTS]}>
                 <StudentForm />
               </PrivateRoute>
             }
@@ -86,17 +92,17 @@ export default function App() {
           <Route
             path="/admin/students/:id/edit"
             element={
-              <PrivateRoute roles={["admin"]}>
+              <PrivateRoute permissions={[PERMISSIONS.MANAGE_STUDENTS]}>
                 <StudentForm />
               </PrivateRoute>
             }
           />
 
-          {/* Course management (admin and faculty) */}
+          {/* Course management (admin or faculty with manage_courses) */}
           <Route
             path="/admin/courses"
             element={
-              <PrivateRoute roles={["admin", "faculty"]}>
+              <PrivateRoute permissions={[PERMISSIONS.MANAGE_COURSES]}>
                 <CourseList />
               </PrivateRoute>
             }
@@ -104,7 +110,7 @@ export default function App() {
           <Route
             path="/admin/courses/new"
             element={
-              <PrivateRoute roles={["admin"]}>
+              <PrivateRoute permissions={[PERMISSIONS.MANAGE_COURSES]}>
                 <CourseForm />
               </PrivateRoute>
             }
@@ -112,7 +118,7 @@ export default function App() {
           <Route
             path="/admin/courses/:id/edit"
             element={
-              <PrivateRoute roles={["admin"]}>
+              <PrivateRoute permissions={[PERMISSIONS.MANAGE_COURSES]}>
                 <CourseForm />
               </PrivateRoute>
             }
@@ -122,7 +128,7 @@ export default function App() {
           <Route
             path="/faculty/courses"
             element={
-              <PrivateRoute roles={["faculty"]}>
+              <PrivateRoute roles={[ROLES.FACULTY]}>
                 <FacultyMyCourses />
               </PrivateRoute>
             }
@@ -130,7 +136,7 @@ export default function App() {
           <Route
             path="/faculty/courses/:id"
             element={
-              <PrivateRoute roles={["faculty"]}>
+              <PrivateRoute roles={[ROLES.FACULTY]}>
                 <FacultyCourseDetails />
               </PrivateRoute>
             }
@@ -140,7 +146,7 @@ export default function App() {
           <Route
             path="/student/courses"
             element={
-              <PrivateRoute roles={["student"]}>
+              <PrivateRoute roles={[ROLES.STUDENT]}>
                 <StudentMyCourses />
               </PrivateRoute>
             }
@@ -148,7 +154,7 @@ export default function App() {
           <Route
             path="/student/courses/:id"
             element={
-              <PrivateRoute roles={["student"]}>
+              <PrivateRoute roles={[ROLES.STUDENT]}>
                 <StudentCourseDetails />
               </PrivateRoute>
             }

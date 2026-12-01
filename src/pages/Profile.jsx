@@ -66,8 +66,8 @@ export default function Profile() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">My Profile</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-bold text-[#0F172A]">My Profile</h1>
+        <p className="mt-1 text-sm text-[#64748B]">
           {isStudent
             ? "View your details and update your contact information"
             : "View and update your profile details"}
@@ -77,7 +77,7 @@ export default function Profile() {
       {serverError && (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-lg border border-[#DC2626]/30 bg-[#DC2626]/10 px-4 py-3 text-sm text-[#DC2626]"
         >
           {serverError}
         </div>
@@ -86,61 +86,61 @@ export default function Profile() {
       {successMsg && (
         <div
           role="status"
-          className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
+          className="rounded-lg border border-[#16A34A]/30 bg-[#16A34A]/10 px-4 py-3 text-sm text-[#16A34A]"
         >
           {successMsg}
         </div>
       )}
 
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-        <dl className="mb-6 grid gap-4 border-b border-slate-100 pb-6 sm:grid-cols-2">
+      <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xs">
+        <dl className="mb-6 grid gap-4 border-b border-[#E2E8F0] pb-6 sm:grid-cols-2">
           <div>
-            <dt className="text-xs font-medium uppercase text-slate-500">
+            <dt className="text-xs font-medium uppercase text-[#64748B]">
               Email
             </dt>
-            <dd className="mt-1 text-sm font-medium text-slate-900">
+            <dd className="mt-1 text-sm font-medium text-[#0F172A]">
               {user?.email}
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium uppercase text-slate-500">
+            <dt className="text-xs font-medium uppercase text-[#64748B]">
               Role
             </dt>
-            <dd className="mt-1 text-sm font-medium capitalize text-slate-900">
+            <dd className="mt-1 text-sm font-medium capitalize text-[#0F172A]">
               {user?.role}
             </dd>
           </div>
           {isStudent && (
             <>
               <div>
-                <dt className="text-xs font-medium uppercase text-slate-500">
+                <dt className="text-xs font-medium uppercase text-[#64748B]">
                   Name
                 </dt>
-                <dd className="mt-1 text-sm font-medium text-slate-900">
+                <dd className="mt-1 text-sm font-medium text-[#0F172A]">
                   {user?.name}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium uppercase text-slate-500">
+                <dt className="text-xs font-medium uppercase text-[#64748B]">
                   Enrollment Number
                 </dt>
-                <dd className="mt-1 text-sm font-medium text-slate-900">
+                <dd className="mt-1 text-sm font-medium text-[#0F172A]">
                   {user?.enrollmentNumber}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium uppercase text-slate-500">
+                <dt className="text-xs font-medium uppercase text-[#64748B]">
                   Department
                 </dt>
-                <dd className="mt-1 text-sm font-medium text-slate-900">
+                <dd className="mt-1 text-sm font-medium text-[#0F172A]">
                   {user?.department}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium uppercase text-slate-500">
+                <dt className="text-xs font-medium uppercase text-[#64748B]">
                   Semester
                 </dt>
-                <dd className="mt-1 text-sm font-medium text-slate-900">
+                <dd className="mt-1 text-sm font-medium text-[#0F172A]">
                   Semester {user?.semester}
                 </dd>
               </div>

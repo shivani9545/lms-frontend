@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
+
 /* Hide the browser's built-in password reveal button (Edge/IE) so only our
    accessible Show/Hide button appears. */
 input[type="password"]::-ms-reveal,

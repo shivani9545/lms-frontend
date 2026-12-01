@@ -1,12 +1,12 @@
 const VARIANTS = {
   primary:
-    "bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-500 disabled:bg-indigo-400",
+    "bg-[#2563EB] text-[#FFFFFF] hover:bg-[#1D4ED8] focus:ring-[#2563EB] disabled:bg-[#2563EB]/50",
   secondary:
-    "bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 focus:ring-slate-400 disabled:bg-slate-100",
+    "border border-[#4F46E5] bg-[#FFFFFF] text-[#4F46E5] hover:bg-[#4F46E5]/10 focus:ring-[#4F46E5] disabled:opacity-50",
   danger:
-    "bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 disabled:bg-red-400",
+    "bg-[#DC2626] text-[#FFFFFF] hover:bg-[#DC2626]/90 focus:ring-[#DC2626] disabled:bg-[#DC2626]/50",
   ghost:
-    "bg-transparent text-slate-600 hover:bg-slate-100 focus:ring-slate-400",
+    "bg-transparent text-[#64748B] hover:bg-[#E2E8F0]/50 hover:text-[#0F172A] focus:ring-[#2563EB]",
 };
 
 const SIZES = {

@@ -2,33 +2,29 @@ import axios from "axios";
 
 const axiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000",
+  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
+    "X-Requested-With": "XMLHttpRequest",
   },
 });
 
-// Attach JWT from localStorage to every outgoing request
-axiosInstance.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
-
-// Clear stale token if the backend rejects it with 401
+// Notify AuthContext when an authenticated request fails with 401
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
+    const status = error.response?.status;
+    const url = error.config?.url || "";
+
     if (
-      error.response?.status === 401 &&
-      !error.config?.url?.includes("/auth/login")
+      status === 401 &&
+      !url.includes("/auth/login") &&
+      !url.includes("/auth/logout") &&
+      !url.includes("/auth/me")
     ) {
-      localStorage.removeItem("token");
+      window.dispatchEvent(new CustomEvent("auth:unauthorized"));
     }
+
     return Promise.reject(error);
   }
 );

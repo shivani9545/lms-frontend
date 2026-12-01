@@ -98,9 +98,9 @@ export default function FacultyForm() {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-10 text-center">
-        <div className="mx-auto mb-3 h-7 w-7 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
-        <p className="text-sm text-slate-500">Loading faculty member...</p>
+      <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-10 text-center">
+        <div className="mx-auto mb-3 h-7 w-7 animate-spin rounded-full border-3 border-[#2563EB] border-t-transparent" />
+        <p className="text-sm text-[#64748B]">Loading faculty member...</p>
       </div>
     );
   }
@@ -109,10 +109,10 @@ export default function FacultyForm() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-[#0F172A]">
             {isEdit ? "Edit Faculty" : "Create Faculty"}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[#64748B]">
             {isEdit
               ? "Update faculty member details"
               : "Add a new faculty member"}
@@ -126,7 +126,7 @@ export default function FacultyForm() {
       {serverError && (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-lg border border-[#DC2626]/30 bg-[#DC2626]/10 px-4 py-3 text-sm text-[#DC2626]"
         >
           {serverError}
         </div>
@@ -134,7 +134,7 @@ export default function FacultyForm() {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-xs"
+        className="space-y-4 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xs"
         noValidate
       >
         <div className="grid gap-4 sm:grid-cols-2">

@@ -6,19 +6,19 @@ export default function Navbar({ onMenuClick }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate("/login", { replace: true });
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-[#E2E8F0] bg-[#FFFFFF] px-4 sm:px-6">
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onMenuClick}
           aria-label="Open navigation menu"
-          className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+          className="rounded-lg p-2 text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A] lg:hidden"
         >
           <svg
             className="h-5 w-5"
@@ -34,17 +34,17 @@ export default function Navbar({ onMenuClick }) {
             />
           </svg>
         </button>
-        <span className="text-sm font-semibold text-slate-700 lg:hidden">
+        <span className="text-sm font-semibold text-[#0F172A] lg:hidden">
           LMS Portal
         </span>
       </div>
 
       <div className="flex items-center gap-4">
         <div className="text-right">
-          <p className="text-sm font-medium text-slate-900">
+          <p className="text-sm font-medium text-[#0F172A]">
             {user?.name || "User"}
           </p>
-          <p className="text-xs capitalize text-slate-500">{user?.role}</p>
+          <p className="text-xs capitalize text-[#64748B]">{user?.role}</p>
         </div>
 
         <Button variant="secondary" size="sm" onClick={handleLogout}>

@@ -105,9 +105,9 @@ export default function StudentForm() {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-10 text-center">
-        <div className="mx-auto mb-3 h-7 w-7 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
-        <p className="text-sm text-slate-500">Loading student...</p>
+      <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-10 text-center">
+        <div className="mx-auto mb-3 h-7 w-7 animate-spin rounded-full border-3 border-[#2563EB] border-t-transparent" />
+        <p className="text-sm text-[#64748B]">Loading student...</p>
       </div>
     );
   }
@@ -116,10 +116,10 @@ export default function StudentForm() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-[#0F172A]">
             {isEdit ? "Edit Student" : "Create Student"}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[#64748B]">
             {isEdit
               ? "Update student profile details"
               : "Enroll a new student into the LMS"}
@@ -133,7 +133,7 @@ export default function StudentForm() {
       {serverError && (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-lg border border-[#DC2626]/30 bg-[#DC2626]/10 px-4 py-3 text-sm text-[#DC2626]"
         >
           {serverError}
         </div>
@@ -141,7 +141,7 @@ export default function StudentForm() {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-xs"
+        className="space-y-4 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xs"
         noValidate
       >
         <div className="grid gap-4 sm:grid-cols-2">
@@ -226,13 +226,13 @@ export default function StudentForm() {
           <div>
             <label
               htmlFor="gender"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
+              className="mb-1.5 block text-sm font-medium text-[#0F172A]"
             >
-              Gender<span className="ml-0.5 text-red-500">*</span>
+              Gender<span className="ml-0.5 text-[#DC2626]">*</span>
             </label>
             <select
               id="gender"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              className="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
               {...register("gender", { required: "Gender is required" })}
             >
               <option value="male">Male</option>
@@ -240,7 +240,7 @@ export default function StudentForm() {
               <option value="other">Other</option>
             </select>
             {errors.gender && (
-              <p className="mt-1 text-xs text-red-600">
+              <p className="mt-1 text-xs text-[#DC2626]">
                 {errors.gender.message}
               </p>
             )}

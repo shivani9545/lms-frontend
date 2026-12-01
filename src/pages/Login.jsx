@@ -42,7 +42,7 @@ export default function Login() {
     try {
       const loggedInUser = await login(values);
       if (values.role && loggedInUser?.role !== values.role) {
-        logout();
+        await logout();
         setServerError(
           `This account has role "${loggedInUser?.role}", not "${values.role}". Please select the matching role.`
         );
@@ -57,14 +57,14 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-8 shadow-sm">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-lg font-bold text-white">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#2563EB] text-lg font-bold text-[#FFFFFF]">
             LMS
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">Sign in to LMS</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-bold text-[#0F172A]">Sign in to LMS</h1>
+          <p className="mt-1 text-sm text-[#64748B]">
             Enter your email and password to access your portal
           </p>
         </div>
@@ -72,7 +72,7 @@ export default function Login() {
         {serverError && (
           <div
             role="alert"
-            className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="mb-4 rounded-lg border border-[#DC2626]/30 bg-[#DC2626]/10 px-4 py-3 text-sm text-[#DC2626]"
           >
             {serverError}
           </div>
@@ -80,10 +80,10 @@ export default function Login() {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div>
-            <span className="mb-1.5 block text-sm font-medium text-slate-700">
+            <span className="mb-1.5 block text-sm font-medium text-[#0F172A]">
               Sign in as
             </span>
-            <div className="grid grid-cols-3 gap-2 rounded-lg bg-slate-100 p-1">
+            <div className="grid grid-cols-3 gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1">
               {ROLES.map((r) => (
                 <button
                   key={r.value}
@@ -91,8 +91,8 @@ export default function Login() {
                   onClick={() => setValue("role", r.value)}
                   className={`rounded-md py-2 text-sm font-medium transition-colors ${
                     selectedRole === r.value
-                      ? "bg-white text-indigo-600 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-[#FFFFFF] text-[#2563EB] shadow-xs"
+                      : "text-[#64748B] hover:text-[#0F172A]"
                   }`}
                 >
                   {r.label}

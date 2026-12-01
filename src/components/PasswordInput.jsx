@@ -73,7 +73,7 @@ const PasswordInput = forwardRef(function PasswordInput(
           aria-label={showPassword ? "Hide password" : "Show password"}
           aria-pressed={showPassword}
           aria-controls={inputId}
-          className="flex h-10 w-10 items-center justify-center rounded-md text-slate-500 transition-colors hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+          className="flex h-9 w-9 items-center justify-center rounded-md text-[#64748B] transition-colors hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40"
         >
           {showPassword ? <EyeOffIcon /> : <EyeIcon />}
         </button>

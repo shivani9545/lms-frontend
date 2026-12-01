@@ -1,10 +1,15 @@
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { createCourse, getCourseById, updateCourse } from "../../api/courseApi";
-import { getAllFaculty } from "../../api/facultyApi";
+import {
+  createCourse,
+  getCourseById,
+  getCourseInstructors,
+  updateCourse,
+} from "../../api/courseApi";
 import Button from "../../components/Button";
 import Input from "../../components/Input";
+import { PERMISSIONS, hasPermission } from "../../constants/permissions";
 import { useAuth } from "../../context/AuthContext";
 
 export default function CourseForm() {
@@ -17,6 +22,8 @@ export default function CourseForm() {
   const [faculty, setFaculty] = useState([]);
   const [loading, setLoading] = useState(isEdit);
   const [serverError, setServerError] = useState("");
+
+  const canManageCourses = hasPermission(user, PERMISSIONS.MANAGE_COURSES);
 
   const {
     register,
@@ -39,18 +46,15 @@ export default function CourseForm() {
 
     async function loadFormData() {
       try {
-        if (user?.role === "admin") {
-          const facRes = await getAllFaculty();
+        if (canManageCourses) {
+          const facRes = await getCourseInstructors();
           if (active) {
+            const instructors = facRes.data.data || [];
             const uniqueDepts = Array.from(
-              new Set(
-                (facRes.data.data || [])
-                  .map((f) => f.department)
-                  .filter(Boolean)
-              )
+              new Set(instructors.map((f) => f.department).filter(Boolean))
             );
             setDepartments(uniqueDepts);
-            setFaculty((facRes.data.data || []).filter((member) => member.role === "faculty"));
+            setFaculty(instructors);
           }
         }
 
@@ -83,7 +87,7 @@ export default function CourseForm() {
     return () => {
       active = false;
     };
-  }, [id, isEdit, reset, user?.role]);
+  }, [id, isEdit, reset, canManageCourses]);
 
   const onSubmit = async (values) => {
     setServerError("");
@@ -109,9 +113,9 @@ export default function CourseForm() {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-10 text-center">
-        <div className="mx-auto mb-3 h-7 w-7 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
-        <p className="text-sm text-slate-500">Loading course...</p>
+      <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-10 text-center">
+        <div className="mx-auto mb-3 h-7 w-7 animate-spin rounded-full border-3 border-[#2563EB] border-t-transparent" />
+        <p className="text-sm text-[#64748B]">Loading course...</p>
       </div>
     );
   }
@@ -120,10 +124,10 @@ export default function CourseForm() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-[#0F172A]">
             {isEdit ? "Edit Course" : "Create Course"}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[#64748B]">
             {isEdit
               ? "Update course details"
               : "Add a new course to the curriculum"}
@@ -137,7 +141,7 @@ export default function CourseForm() {
       {serverError && (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-lg border border-[#DC2626]/30 bg-[#DC2626]/10 px-4 py-3 text-sm text-[#DC2626]"
         >
           {serverError}
         </div>
@@ -145,7 +149,7 @@ export default function CourseForm() {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-xs"
+        className="space-y-4 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xs"
         noValidate
       >
         <div className="grid gap-4 sm:grid-cols-2">
@@ -204,14 +208,14 @@ export default function CourseForm() {
           />
         </div>
 
-        {user?.role === "admin" && (
+        {canManageCourses && (
           <div>
-            <label htmlFor="instructor" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="instructor" className="mb-1.5 block text-sm font-medium text-[#0F172A]">
               Assign Faculty (optional)
             </label>
             <select
               id="instructor"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+              className="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
               {...register("instructor")}
             >
               <option value="">Not assigned</option>
@@ -227,7 +231,7 @@ export default function CourseForm() {
         <div>
           <label
             htmlFor="description"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-[#0F172A]"
           >
             Description
           </label>
@@ -235,7 +239,7 @@ export default function CourseForm() {
             id="description"
             rows={4}
             placeholder="Course syllabus and overview..."
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            className="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
             {...register("description")}
           />
         </div>

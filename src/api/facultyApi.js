@@ -6,4 +6,8 @@ export const createFaculty = (data) => axios.post("/faculty", data);
 export const updateFaculty = (id, data) => axios.put(`/faculty/${id}`, data);
 export const deleteFaculty = (id) => axios.delete(`/faculty/${id}`);
 
-export const setFacultyApproval = (id, isApproved) => axios.patch(`/faculty/${id}/approval`, { isApproved });
+export const setFacultyApproval = (id, isApproved) =>
+  axios.patch(`/faculty/${id}/approval`, { isApproved });
+
+export const updateFacultyPermissions = (id, permissions) =>
+  axios.patch(`/faculty/${id}/permissions`, { permissions });
